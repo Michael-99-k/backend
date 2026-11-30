@@ -10,7 +10,7 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
         trim: true,
-        lowercase: true, //VICTOR@GMAIL.COM =>> victor@gmail.com
+        lowercase: true, //MIKEWAMALWA18@GMAIL.COM =>> mikewamalwa18@gmail.com
         unique: true
     },
     phone: {
@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema({
     },
     password: {
         type: String,
-        required: true,
+        required: true, // try trim later
         select: false //when the user data will be fetched , password will not be among it
     },
     role: {
