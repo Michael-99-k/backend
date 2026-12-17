@@ -5,22 +5,24 @@ import employerRoutes from "./routes/employer.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import jobSeekerRoutes from "./routes/jobseeker.routes.js";
 import cors from "cors";
+import cookieParser from "cookie-parser";
+import portfolioRoutes from "./routes/portfolio.routes.js";
+import jobRoutes from "./routes/job.routes.js";
+import paymentRoutes from "./routes/payment.routes.js";
 
 dotenv.config()
-//create an instance of the express application
+
 const app = express();
 app.use(express.json());
+app.use(cookieParser());
+
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        ""
-    ],
-    credentials: true
+  origin: ["http://localhost:5173"],
+  credentials: true,
 }));
 
 const MYPORT = process.env.PORT;
 
-//health check
 app.use("/api/v1/health", (req, res)=>{
     res.status(200).json({
         success: true,
@@ -28,16 +30,15 @@ app.use("/api/v1/health", (req, res)=>{
     });
 });
 
-//routes to the controllers
 app.use("/api/v1/employer", employerRoutes); 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/jobseeker", jobSeekerRoutes);
-
+app.use("/api/v1/portfolio", portfolioRoutes);
+app.use("/api/v1/jobs", jobRoutes);
+app.use("/api/v1/payments", paymentRoutes);
 
 const startServer = async () => {
-
     connectDB();
-
     app.listen(MYPORT, () => {
         console.log(`Listening to request via PORT ${MYPORT}`);
     });
